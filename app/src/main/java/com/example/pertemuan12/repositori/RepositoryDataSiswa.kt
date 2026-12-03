@@ -7,6 +7,8 @@ import retrofit2.Response
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa(): List<DataSiswa>
     suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
+    suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
+    suspend fun deleteDataSiswa(id: Int): Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
@@ -17,4 +19,10 @@ class JaringanRepositoryDataSiswa(
 
     override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
+
+    override suspend fun updateDataSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
+
+    override suspend fun deleteDataSiswa(id: Int): Response<Void> =
+        serviceApiSiswa.hapusSatuSiswa(id)
 }
