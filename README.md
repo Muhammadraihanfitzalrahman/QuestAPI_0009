@@ -6,3 +6,4 @@
 
 # Tambah Siswa
 <img width="293" height="377" alt="Cuplikan layar 2026-12-03 165816" src="https://github.com/user-attachments/assets/0fd24eaf-3e5b-4587-a4a4-3823be246cda" />
+<img width="959" height="538" alt="image" src="https://github.com/user-attachments/assets/6c9e3095-cf16-4d85-b434-863e860396bd" />
