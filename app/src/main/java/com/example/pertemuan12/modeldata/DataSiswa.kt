@@ -8,6 +8,6 @@ data class DataSiswa(
     val id: Int = 0,
     val nama: String = "",
     val alamat: String = "",
-    @SerialName("telpon")
+    @SerialName("telepon")
     val telepon: String = ""
 )
