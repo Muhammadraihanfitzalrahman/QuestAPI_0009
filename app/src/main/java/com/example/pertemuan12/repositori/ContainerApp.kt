@@ -20,6 +20,7 @@ class DefaultContainerApp : ContainerApp {
                 ignoreUnknownKeys = true
                 prettyPrint = true
                 isLenient = true
+                coerceInputValues = true
             }.asConverterFactory("application/json".toMediaType())
         )
         .build()

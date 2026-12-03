@@ -41,7 +41,7 @@ fun HostNavigasi(
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
-                navigateBack = { navController.navigate(DestinasiHome.route) }
+                navigateBack = { navController.popBackStack() }
             )
         }
         composable(
@@ -52,7 +52,7 @@ fun HostNavigasi(
         ) {
             DetailSiswaScreen(
                 navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
-                navigateBack = { navController.navigate(DestinasiHome.route) }
+                navigateBack = { navController.popBackStack() }
             )
         }
         composable(
@@ -62,7 +62,7 @@ fun HostNavigasi(
             })
         ) {
             EditSiswaScreen(
-                navigateBack = { navController.navigate(DestinasiHome.route) },
+                navigateBack = { navController.popBackStack() },
                 onNavigateUp = { navController.navigateUp() }
             )
         }

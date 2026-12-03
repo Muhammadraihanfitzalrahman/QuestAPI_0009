@@ -8,7 +8,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.pertemuan12.AplikasiDataSiswa
 
 fun CreationExtras.aplikasiDataSiswa(): AplikasiDataSiswa =
-    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiDataSiswa)
+    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as? AplikasiDataSiswa)
+        ?: throw IllegalStateException("AplikasiDataSiswa tidak ditemukan di CreationExtras")
 
 object PenyediaViewModel {
     val Factory = viewModelFactory {

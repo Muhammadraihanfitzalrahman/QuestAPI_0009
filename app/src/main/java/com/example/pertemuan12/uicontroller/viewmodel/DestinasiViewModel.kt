@@ -47,6 +47,10 @@ class DetailViewModel(
     }
 
     suspend fun hapusSatuSiswa() {
-        repositoryDataSiswa.deleteDataSiswa(idSiswa)
+        try {
+            repositoryDataSiswa.deleteDataSiswa(idSiswa)
+        } catch (e: Exception) {
+            println("Error hapusSatuSiswa: ${e.message}")
+        }
     }
 }

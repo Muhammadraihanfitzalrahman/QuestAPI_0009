@@ -28,5 +28,9 @@ class JaringanRepositoryDataSiswa(
         serviceApiSiswa.hapusSatuSiswa(id)
 
     override suspend fun getSatuSiswa(id: Int): DataSiswa =
-        getDataSiswa().first { it.id == id }
+        try {
+            getDataSiswa().firstOrNull { it.id == id } ?: DataSiswa(id = id)
+        } catch (e: Exception) {
+            DataSiswa(id = id)
+        }
 }

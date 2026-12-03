@@ -22,8 +22,12 @@ class EditViewModel(
 
     init {
         viewModelScope.launch {
-            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                .toUIStateSiswa(true)
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUIStateSiswa(true)
+            } catch (e: Exception) {
+                println("Error EditViewModel init: ${e.message}")
+            }
         }
     }
 
@@ -42,14 +46,18 @@ class EditViewModel(
 
     suspend fun editSatuSiswa() {
         if (validasiInput(uiStateSiswa.detailSiswa)) {
-            val call: Response<Void> = repositoryDataSiswa.updateDataSiswa(
-                idSiswa,
-                uiStateSiswa.detailSiswa.toDataSiswa()
-            )
-            if (call.isSuccessful) {
-                println("Update Sukses : ${call.message()}")
-            } else {
-                println("Update Error : ${call.errorBody()}")
+            try {
+                val call: Response<Void> = repositoryDataSiswa.updateDataSiswa(
+                    idSiswa,
+                    uiStateSiswa.detailSiswa.toDataSiswa()
+                )
+                if (call.isSuccessful) {
+                    println("Update Sukses : ${call.message()}")
+                } else {
+                    println("Update Error : ${call.errorBody()}")
+                }
+            } catch (e: Exception) {
+                println("Error editSatuSiswa: ${e.message}")
             }
         }
     }
